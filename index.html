@@ -649,8 +649,8 @@ function bootSyncFrame(){
   document.body.appendChild(f);
   syncFrame = f;
   setTimeout(function(){
-    if(!syncReady){ syncFailed = syncFailed || '同步组件加载超时'; flushWaiters(); }
-  }, 20000);
+    if(!syncReady){ syncFailed = syncFailed || '同步组件加载超时（网络较慢，刷新页面可重试）'; flushWaiters(); }
+  }, 45000);
 }
 function flushWaiters(){
   var ws = readyWaiters.splice(0);
@@ -674,8 +674,8 @@ function rpc(method, args){
       var id = ++rpcSeq, done = false;
       var timer = setTimeout(function(){
         if(done) return; done = true; delete rpcPending[id];
-        resolve({ error: { message: '同步超时，请检查网络后重试' } });
-      }, 25000);
+        resolve({ error: { message: '同步超时，网络可能较慢，请检查网络后重试' } });
+      }, 60000);
       function finish(v){
         if(done) return; done = true; clearTimeout(timer); delete rpcPending[id]; resolve(v);
       }
